@@ -37,7 +37,7 @@ public abstract class CalculadoraForm extends JFrame {
         this.setTitle("Calculadora Juros Composto");
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.getContentPane().setLayout(new BorderLayout());
-        this.setResizable(false);
+        this.setResizable(true);
         this.setLocationRelativeTo(null);
 
         this.getContentPane().add(getPnlForm(), BorderLayout.CENTER);
@@ -57,8 +57,13 @@ public abstract class CalculadoraForm extends JFrame {
 
     public JPanel getPnlForm() {
         if (pnlForm == null) {
-            pnlForm = new JPanel(new GridLayout(4, 2, 5, 5));
+            pnlForm = new JPanel(new GridLayout());
             pnlForm.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
+
+            JTabbedPane tabbedPane = new JTabbedPane();
+
+            // Tab Calculadora
+            JPanel calculadoraPanel = new JPanel(new GridLayout(4, 2, 5, 5));
 
             lblCapital = new JLabel("Capital");
             txtCapital = new JTextField(TAMANHO_TXT);
@@ -73,17 +78,28 @@ public abstract class CalculadoraForm extends JFrame {
             txtMontante = new JTextField(TAMANHO_TXT);
             txtMontante.setEditable(false);
 
-            pnlForm.add(lblCapital);
-            pnlForm.add(txtCapital);
+            calculadoraPanel.add(lblCapital);
+            calculadoraPanel.add(txtCapital);
 
-            pnlForm.add(lblTaxaJuros);
-            pnlForm.add(txtTaxaJuros);
+            calculadoraPanel.add(lblTaxaJuros);
+            calculadoraPanel.add(txtTaxaJuros);
 
-            pnlForm.add(lblPeriodo);
-            pnlForm.add(txtPeriodo);
+            calculadoraPanel.add(lblPeriodo);
+            calculadoraPanel.add(txtPeriodo);
 
-            pnlForm.add(lblMontante);
-            pnlForm.add(txtMontante);
+            calculadoraPanel.add(lblMontante);
+            calculadoraPanel.add(txtMontante);
+
+            tabbedPane.addTab("Calculadora", calculadoraPanel);
+
+            // Tab Sobre
+            JPanel sobrePanel = new JPanel();
+            sobrePanel.add(new JLabel("Aplicativo para testes de Swing"));
+
+            tabbedPane.addTab("Sobre", sobrePanel);
+
+            pnlForm.add(tabbedPane, BorderLayout.CENTER);
+
 
         }
         return pnlForm;
