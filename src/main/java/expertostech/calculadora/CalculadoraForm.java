@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 
 public abstract class CalculadoraForm extends JFrame {
 
-    private static final int TAMANHO_TXT = 10;
+    private static final int TAMANHO_TXT = 15;
 
     protected JPanel pnlForm;
     protected JPanel pnlRodape;
@@ -38,6 +38,7 @@ public abstract class CalculadoraForm extends JFrame {
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.getContentPane().setLayout(new BorderLayout());
         this.setResizable(false);
+        this.setLocationRelativeTo(null);
 
         this.getContentPane().add(getPnlForm(), BorderLayout.CENTER);
         this.getContentPane().add(getPnlRodape(), BorderLayout.PAGE_END);
