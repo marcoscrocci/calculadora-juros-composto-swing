@@ -42,7 +42,7 @@ public abstract class CalculadoraForm extends JFrame {
 
         this.getContentPane().add(getPnlForm(), BorderLayout.CENTER);
         this.getContentPane().add(getPnlRodape(), BorderLayout.PAGE_END);
-        this.pack();
+        //this.pack();
     }
 
     protected abstract void btnCalcularClick(ActionEvent ev);
@@ -57,13 +57,15 @@ public abstract class CalculadoraForm extends JFrame {
 
     public JPanel getPnlForm() {
         if (pnlForm == null) {
-            pnlForm = new JPanel(new GridLayout());
+            //pnlForm = new JPanel(new GridLayout());
+            pnlForm = new JPanel(new BorderLayout());
             pnlForm.setBorder(BorderFactory.createEmptyBorder(5,5,5,5));
 
             JTabbedPane tabbedPane = new JTabbedPane();
 
             // Tab Calculadora
-            JPanel calculadoraPanel = new JPanel(new GridLayout(4, 2, 5, 5));
+            //JPanel calculadoraPanel = new JPanel(new GridLayout(4, 2, 5, 5));
+            JPanel calculadoraPanel = new JPanel(new GridBagLayout());
 
             lblCapital = new JLabel("Capital");
             txtCapital = new JTextField(TAMANHO_TXT);
@@ -78,6 +80,7 @@ public abstract class CalculadoraForm extends JFrame {
             txtMontante = new JTextField(TAMANHO_TXT);
             txtMontante.setEditable(false);
 
+            /*
             calculadoraPanel.add(lblCapital);
             calculadoraPanel.add(txtCapital);
 
@@ -89,6 +92,29 @@ public abstract class CalculadoraForm extends JFrame {
 
             calculadoraPanel.add(lblMontante);
             calculadoraPanel.add(txtMontante);
+            */
+
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.insets = new Insets(5, 5, 5, 5);
+            gbc.anchor = GridBagConstraints.WEST;
+
+            gbc.gridx = 0; gbc.gridy = 0;
+            calculadoraPanel.add(lblCapital, gbc);
+            gbc.gridx = 1;
+            calculadoraPanel.add(txtCapital, gbc);
+
+            gbc.gridx = 0; gbc.gridy = 1;
+            calculadoraPanel.add(lblTaxaJuros, gbc);
+            gbc.gridx = 1;
+            calculadoraPanel.add(txtTaxaJuros, gbc);
+            gbc.gridx = 0; gbc.gridy = 2;
+            calculadoraPanel.add(lblPeriodo, gbc);
+            gbc.gridx = 1;
+            calculadoraPanel.add(txtPeriodo, gbc);
+            gbc.gridx = 0; gbc.gridy = 3;
+            calculadoraPanel.add(lblMontante, gbc);
+            gbc.gridx = 1;
+            calculadoraPanel.add(txtMontante, gbc);
 
             tabbedPane.addTab("Calculadora", calculadoraPanel);
 
@@ -98,10 +124,38 @@ public abstract class CalculadoraForm extends JFrame {
 
             tabbedPane.addTab("Sobre", sobrePanel);
 
-            pnlForm.add(tabbedPane, BorderLayout.CENTER);
+            // Tab Componentes
+            JPanel componentesPanel = new JPanel();
 
+            componentesPanel.setLayout(new BoxLayout(componentesPanel, BoxLayout.Y_AXIS));
+
+            JScrollPane scrollPane = new JScrollPane(componentesPanel);
+
+
+            componentesPanel.add(new JLabel("Label"));
+            componentesPanel.add(new JTextField("TextField", TAMANHO_TXT));
+            componentesPanel.add(new JButton("Button"));
+            componentesPanel.add(new JCheckBox("CheckBox"));
+            componentesPanel.add(new JRadioButton("RadioButton"));
+            // Incluir um novo JRadioButton no mesmo grupo
+            JRadioButton radio2 = new JRadioButton("RadioButton 2");
+            ButtonGroup bg = new ButtonGroup();
+            bg.add(radio2);
+            bg.add((JRadioButton)componentesPanel.getComponent(componentesPanel.getComponentCount() - 1));
+            componentesPanel.add(radio2);
+            componentesPanel.add(new JTextArea("TextArea", 5, TAMANHO_TXT));
+            componentesPanel.add(new JScrollPane(new JTextArea("TextArea com Scroll", 5, TAMANHO_TXT)));
+
+            String[] comboItems = { "Item 1", "Item 2", "Item 3" };
+            componentesPanel.add(new JComboBox<>(comboItems));
+
+
+            pnlForm.add(tabbedPane, BorderLayout.CENTER);
+            scrollPane.setViewportView(componentesPanel);
+            tabbedPane.addTab("Componentes", scrollPane);
 
         }
+
         return pnlForm;
     }
 
